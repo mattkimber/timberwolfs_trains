@@ -137,7 +137,7 @@ alternative_sprites(spriteset_{{.id}}_purchase, ZOOM_LEVEL_IN_2X, BIT_DEPTH_8BPP
 {{if gt $plen 8}}{{template "curve_switch_long" $anim }}{{else if gt $plen 4 }}{{template "curve_switch_medium" $anim }}{{else}}{{template "curve_switch_short" $anim }}{{end}}
 {{end}}
 
-switch (FEAT_TRAINS, SELF, switch_{{.id}}_animation, ((motion_counter % 4) * 2) + (vehicle_is_flipped ^ train_is_driving_backwards))
+switch (FEAT_TRAINS, SELF, switch_{{.id}}_animation, ((motion_counter % 4) * 2) + vehicle_is_flipped)
 {
 0: switch_{{$sprite}}_anim_1_curve;
 1: switch_{{$sprite}}_anim_4_curve;
@@ -150,7 +150,7 @@ switch (FEAT_TRAINS, SELF, switch_{{.id}}_animation, ((motion_counter % 4) * 2) 
 }
 
 {{ if gt $plen 8}}
-    switch (FEAT_TRAINS, SELF, switch_{{.id}}_animation_front, ((motion_counter % 4) * 2) + (vehicle_is_flipped ^ train_is_driving_backwards))
+    switch (FEAT_TRAINS, SELF, switch_{{.id}}_animation_front, ((motion_counter % 4) * 2) + vehicle_is_flipped)
     {
     0: switch_{{.id}}_anim_1_curve_front;
     1: switch_{{.id}}_anim_4_curve_front;
@@ -161,7 +161,7 @@ switch (FEAT_TRAINS, SELF, switch_{{.id}}_animation, ((motion_counter % 4) * 2) 
     6: switch_{{.id}}_anim_4_curve_front;
     7: switch_{{.id}}_anim_1_curve_front;
     }
-    switch (FEAT_TRAINS, SELF, switch_{{.id}}_animation_rear, ((motion_counter % 4) * 2) + (vehicle_is_flipped ^ train_is_driving_backwards))
+    switch (FEAT_TRAINS, SELF, switch_{{.id}}_animation_rear, ((motion_counter % 4) * 2) + vehicle_is_flipped)
     {
     0: switch_{{.id}}_anim_1_curve_rear;
     1: switch_{{.id}}_anim_4_curve_rear;
