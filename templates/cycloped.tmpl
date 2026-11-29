@@ -96,7 +96,7 @@ alternative_sprites(spriteset_{{.id}}_purchase, ZOOM_LEVEL_IN_2X, BIT_DEPTH_8BPP
 {{$anim = concat $sprite "_anim_4_r" }}
 {{template "curve_switch_medium" $anim }}
 
-switch (FEAT_TRAINS, SELF, switch_{{.id}}_animation, ((motion_counter % 4) * 2) + vehicle_is_flipped)
+switch (FEAT_TRAINS, SELF, switch_{{.id}}_animation, ((motion_counter & 3) << 1) + (vehicle_is_flipped ^ train_is_driving_backwards))
 {
     0: switch_{{$sprite}}_anim_1_curve;
     1: switch_{{$sprite}}_anim_1_r_curve;

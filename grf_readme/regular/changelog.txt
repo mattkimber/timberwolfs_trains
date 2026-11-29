@@ -1,3 +1,9 @@
+v1.8.4
+------
+
+Prepare for OpenTTD motion counter fixes
+Bring brake carriage speeds in line with passenger counterparts
+
 v1.8.3
 ------
 

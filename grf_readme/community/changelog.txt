@@ -1,3 +1,9 @@
+v1.3.4
+------
+
+Prepare for OpenTTD motion counter fixes
+GWR 4100 and 3700 classes
+
 v1.3.3
 ------
 
