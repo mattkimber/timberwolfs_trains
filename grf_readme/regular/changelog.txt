@@ -1,3 +1,8 @@
+v1.8.3
+------
+
+Fix rendering error on shorter sprites
+
 v1.8.2
 ------
 
